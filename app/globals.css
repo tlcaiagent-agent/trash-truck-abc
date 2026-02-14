@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+:root {
+  --sky-blue: #87CEEB;
+  --grass-green: #4CAF50;
+  --road-gray: #607D8B;
+  --truck-green: #2E7D32;
+  --truck-dark: #1B5E20;
+  --house-red: #E53935;
+  --house-blue: #1E88E5;
+  --house-yellow: #FDD835;
+  --can-gray: #78909C;
+  --can-dark: #546E7A;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html, body {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(0deg); }
+  15% { transform: rotate(-12deg); }
+  30% { transform: rotate(10deg); }
+  45% { transform: rotate(-8deg); }
+  60% { transform: rotate(6deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@keyframes bounce-in {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes confetti-fall {
+  0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255,215,0,0.8)); }
+  50% { filter: drop-shadow(0 0 20px rgba(255,215,0,1)); }
+}
+
+@keyframes truck-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.wobble { animation: wobble 0.5s ease-in-out; }
+.bounce-in { animation: bounce-in 0.5s ease-out; }
+.float { animation: float 2s ease-in-out infinite; }
+.pulse-glow { animation: pulse-glow 1.5s ease-in-out infinite; }
+.truck-bounce { animation: truck-bounce 0.3s ease-in-out infinite; }
